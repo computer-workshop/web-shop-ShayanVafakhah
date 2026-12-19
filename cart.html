@@ -3,8 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>محصولات | ROOKTIME</title>
+    <title>سبد خرید | ROOKTIME</title>
     <link rel="stylesheet" href="css/style.css">
+    <link rel="icon" href="images/logo.png">
 </head>
 <body>
 
@@ -109,6 +110,52 @@
                     ادامه خرید
                 </a>
             </div>
+            
+<div class="payment-form">
+    <h2>اطلاعات پرداخت و ارسال</h2>
+
+    <form action="success.html" method="get">
+
+        <label for="fullname">نام و نام خانوادگی:</label>
+        <input type="text" id="fullname" name="fullname" required>
+
+        <label for="phone">شماره تلفن:</label>
+        <input type="tel" id="phone" name="phone" required>
+
+        <label for="province">استان:</label>
+        <select id="province" name="province" required>
+            <option value="">انتخاب استان</option>
+            <option value="تهران">تهران</option>
+            <option value="اصفهان">اصفهان</option>
+            <option value="فارس">فارس</option>
+            <option value="خراسان رضوی">خراسان رضوی</option>
+        </select>
+
+        <label for="address">آدرس کامل:</label>
+        <textarea id="address" name="address" required></textarea>
+
+        <label for="postal">کد پستی:</label>
+        <input type="text" id="postal" name="postal"
+               minlength="10" maxlength="10" required>
+
+        <h3>روش ارسال:</h3>
+
+        <label>
+            <input type="radio" name="shipping" value="معمولی" required>
+            ارسال معمولی
+        </label>
+
+        <label>
+            <input type="radio" name="shipping" value="پیشتاز">
+            ارسال پیشتاز
+        </label>
+
+        <button type="submit" class="checkout-btn">
+            ثبت سفارش
+        </button>
+
+    </form>
+</div>
 
         </div>
 

@@ -4,6 +4,19 @@
     box-sizing: border-box;
 }
 
+
+:root {
+    --main-color: #222;
+    --accent-color: #b08d57;
+    --background-color: #fff;
+    --light-background: #f5f5f5;
+    --text-color: #222;
+    --muted-color: #666;
+    --border-color: #ddd;
+    --main-font: Tahoma, sans-serif;
+}
+
+
 header {
     display: flex;
     justify-content: space-between;
@@ -24,7 +37,7 @@ nav {
 
 nav a{
     text-decoration: none;
-    color: black;
+    color: var(--text-color);
     font-size: 16px;
 }
 
@@ -33,9 +46,9 @@ nav a:hover {
 }
 
 body{
-    font-family: Tahoma, sans-serif;
+    font-family: var(--main-font);
     background-color: white;
-    color: black;
+    color: var(--text-color);
     direction: rtl;
 }
 
@@ -67,7 +80,7 @@ main section{
 
 .hero a {
     display: inline-block;
-    background-color: black;
+    background-color: var(--main-color);
     color: white;
     text-decoration: none;
     padding: 12px 30px;
@@ -111,7 +124,7 @@ main section{
 
 .category-card a {
     display: inline-block;
-    background-color: black;
+    background-color: var(--main-color);
     color: white;
     text-decoration: none;
     padding: 10px 20px;
@@ -235,7 +248,7 @@ footer {
     position: absolute;
     top: 15px;
     right: 15px;
-    background-color: black;
+    background-color: var(--main-color);
     color: white;
     padding: 7px 12px;
     border-radius: 5px;
@@ -269,7 +282,7 @@ footer {
 }
 
 .offer-price span {
-    color: black;
+    color: var(--text-color);
     font-size: 18px;
     font-weight: bold;
 }
@@ -277,7 +290,7 @@ footer {
 
 .offer-card a {
     display: inline-block;
-    background-color: black;
+    background-color: var(--main-color);
     color: white;
     text-decoration: none;
     padding: 10px 22px;
@@ -338,7 +351,7 @@ footer {
 
 .featured-card span {
     display: block;
-    color: black;
+    color: var(--text-color);
     font-size: 18px;
     font-weight: bold;
     margin-bottom: 15px;
@@ -346,7 +359,7 @@ footer {
 
 .featured-card a {
     display: inline-block;
-    background-color: black;
+    background-color: var(--main-color);
     color: white;
     text-decoration: none;
     padding: 10px 22px;
@@ -397,14 +410,19 @@ footer {
     line-height: 1.8;
 }
 
+
 .cart-link {
+    position: relative;
     display: flex;
     align-items: center;
     gap: 6px;
 }
 
 .cart-count {
-    background-color: black;
+    position: absolute;
+    top: -10px;
+    right: -12px;
+    background-color: var(--main-color);
     color: white;
     font-size: 12px;
     width: 20px;
@@ -454,7 +472,7 @@ footer {
 }
 
 .search-box button:hover {
-    background-color: #b08d57;
+    background-color: var(--accent-color);
 }
 
 .filter-buttons {
@@ -476,12 +494,12 @@ footer {
 }
 
 .filter-btn:hover {
-    background-color: #b08d57;
+    background-color: var(--accent-color);
     color: white;
 }
 
 .filter-btn.active {
-    background-color: #b08d57;
+    background-color: var(--accent-color);
     color: white;
 }
 
@@ -539,7 +557,7 @@ footer {
 
 .product-price {
     display: block;
-    color: black;
+    color: var(--text-color);
     font-size: 18px;
     font-weight: bold;
     margin-bottom: 15px;
@@ -547,7 +565,7 @@ footer {
 
 .product-details {
     display: inline-block;
-    background-color: black;
+    background-color: var(--main-color);
     color: white;
     text-decoration: none;
     padding: 10px 22px;
@@ -563,7 +581,7 @@ footer {
 .add-to-cart {
     display: block;
     width: 100%;
-    background-color: #b08d57;
+    background-color: var(--accent-color);
     color: white;
     border: none;
     padding: 11px;
@@ -631,7 +649,7 @@ footer {
 .go-to-cart {
     display: block;
     text-align: center;
-    background-color: black;
+    background-color: var(--main-color);
     color: white;
     text-decoration: none;
     padding: 12px;
@@ -720,7 +738,7 @@ footer {
 
 .similar-card a {
     display: inline-block;
-    background-color: black;
+    background-color: var(--main-color);
     color: white;
     text-decoration: none;
     padding: 10px 20px;
@@ -942,7 +960,7 @@ footer {
 }
 
 .products-header .breadcrumb a {
-    color: black;
+    color: var(--text-color);
     text-decoration: none;
     transition: 0.3s;
 }
@@ -1022,4 +1040,244 @@ footer {
     color: white;
     text-decoration: none;
     border-radius: 5px;
+}
+
+@media (max-width: 992px) {
+    .offers-container,
+    .featured-container,
+    .products-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .benefits-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .cart-container {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 600px) {
+    header {
+        flex-direction: column;
+        gap: 20px;
+        padding: 20px;
+    }
+
+    nav {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 15px;
+    }
+
+    main {
+        padding: 25px 15px;
+    }
+
+    .offers-container,
+    .featured-container,
+    .products-grid,
+    .benefits-container,
+    .similar-container {
+        grid-template-columns: 1fr;
+    }
+
+    .product-detail {
+        grid-template-columns: 1fr;
+    }
+
+    .cart-item {
+        flex-wrap: wrap;
+    }
+
+    .footer-content {
+        flex-direction: column;
+    }
+
+    .search-box {
+        flex-wrap: wrap;
+    }
+
+    .search-box input {
+        width: 100%;
+    }
+
+
+    /* نمایش سفارش‌ها به شکل کارت در موبایل */
+    .orders-table-container {
+        overflow-x: visible;
+    }
+
+    .orders-table,
+    .orders-table tbody,
+    .orders-table tr,
+    .orders-table td {
+        display: block;
+        width: 100%;
+    }
+
+    .orders-table thead {
+        display: none;
+    }
+
+    .orders-table tr {
+        background: white;
+        border: 1px solid #ddd;
+        border-radius: 10px;
+        margin-bottom: 20px;
+        padding: 10px;
+    }
+
+    .orders-table td {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        gap: 12px;
+        text-align: right;
+        padding: 12px 5px;
+        overflow-wrap: anywhere;
+    }
+
+    .orders-table td::before {
+        font-weight: bold;
+        color: #222;
+        flex-shrink: 0;
+    }
+
+    .orders-table td:nth-child(1)::before {
+        content: "کد سفارش:";
+    }
+
+    .orders-table td:nth-child(2)::before {
+        content: "تاریخ:";
+    }
+
+    .orders-table td:nth-child(3)::before {
+        content: "اقلام سفارش:";
+    }
+
+    .orders-table td:nth-child(4)::before {
+        content: "مبلغ نهایی:";
+    }
+
+}
+
+/* Payment Form */
+.payment-form {
+    margin-top: 40px;
+    padding: 30px;
+    background: #f8f8f8;
+    border: 1px solid #ddd;
+    border-radius: 12px;
+    width: 100%;
+}
+
+.payment-form h2 {
+    margin-bottom: 25px;
+    color: #222;
+    text-align: center;
+}
+
+.payment-form form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.payment-form label {
+    color: #333;
+    font-weight: 500;
+}
+
+.payment-form input[type="text"],
+.payment-form input[type="tel"],
+.payment-form select,
+.payment-form textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-family: inherit;
+    font-size: 15px;
+}
+
+.payment-form textarea {
+    min-height: 100px;
+    resize: vertical;
+}
+
+.payment-form input:focus,
+.payment-form select:focus,
+.payment-form textarea:focus {
+    outline: none;
+    border-color: #b08d57;
+}
+
+.payment-form h3 {
+    margin-top: 15px;
+}
+
+.payment-form input[type="radio"] {
+    margin-left: 8px;
+}
+
+.payment-form button {
+    margin-top: 15px;
+    cursor: pointer;
+}
+
+/* Success Page */
+
+.success-section {
+    max-width: 700px;
+    margin: 80px auto;
+    padding: 50px 30px;
+    background: #f8f8f8;
+    border: 1px solid #ddd;
+    border-radius: 12px;
+    text-align: center;
+}
+
+.success-section h1 {
+    color: #222;
+    font-size: 30px;
+    margin-bottom: 20px;
+}
+
+.success-section p {
+    color: #666;
+    font-size: 17px;
+    margin-bottom: 30px;
+}
+
+.success-section a {
+    display: inline-block;
+    margin: 8px;
+    padding: 12px 22px;
+    background: #222;
+    color: white;
+    text-decoration: none;
+    border-radius: 6px;
+    transition: 0.3s;
+}
+
+.success-section a:hover {
+    background: #b08d57;
+    color: white;
+}
+
+@media (max-width: 600px) {
+    .success-section {
+        margin: 40px 15px;
+        padding: 35px 20px;
+    }
+
+    .success-section h1 {
+        font-size: 24px;
+    }
+
+    .success-section a {
+        display: block;
+    }
 }
