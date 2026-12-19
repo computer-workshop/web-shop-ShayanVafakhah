@@ -950,3 +950,76 @@ footer {
 .products-header .breadcrumb a:hover {
     color: #222;
 }
+
+
+.orders-section {
+    padding: 50px 8%;
+    min-height: 450px;
+}
+
+.orders-section h1 {
+    text-align: center;
+    font-size: 30px;
+    color: #222;
+    margin-bottom: 15px;
+}
+
+.orders-description {
+    text-align: center;
+    color: #777;
+    margin-bottom: 35px;
+}
+
+.orders-table-container {
+    overflow-x: auto;
+}
+
+.orders-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+    border: 1px solid #ddd;
+}
+
+.orders-table th,
+.orders-table td {
+    padding: 18px 15px;
+    text-align: center;
+    border-bottom: 1px solid #eee;
+}
+
+.orders-table th {
+    background: #222;
+    color: white;
+}
+
+.orders-table tr:hover {
+    background: #f8f8f8;
+}
+
+.orders-table td {
+    color: #444;
+}
+
+.orders-table td:last-child {
+    color: #c5a059;
+    font-weight: bold;
+}
+
+#orders-empty {
+    display: none;
+    text-align: center;
+    padding: 40px;
+    background: #f8f8f8;
+    border-radius: 10px;
+}
+
+#orders-empty a {
+    display: inline-block;
+    margin-top: 20px;
+    padding: 10px 25px;
+    background: #c5a059;
+    color: white;
+    text-decoration: none;
+    border-radius: 5px;
+}
