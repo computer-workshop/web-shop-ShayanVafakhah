@@ -1103,8 +1103,6 @@ footer {
         width: 100%;
     }
 
-
-    /* نمایش سفارش‌ها به شکل کارت در موبایل */
     .orders-table-container {
         overflow-x: visible;
     }
@@ -1162,8 +1160,6 @@ footer {
     }
 
 }
-
-/* Payment Form */
 .payment-form {
     margin-top: 40px;
     padding: 30px;
@@ -1227,7 +1223,6 @@ footer {
     cursor: pointer;
 }
 
-/* Success Page */
 
 .success-section {
     max-width: 700px;
@@ -1281,3 +1276,40 @@ footer {
         display: block;
     }
 }
+
+#menu-toggle {
+    display: none;
+    background: none;
+    border: none;
+    font-size: 28px;
+    cursor: pointer;
+    color: var(--text-color);
+}
+
+@media (max-width: 768px) {
+    header {
+        padding: 15px 20px;
+    }
+
+    #menu-toggle {
+        display: block;
+    }
+
+    #main-nav {
+        display: none;
+        position: absolute;
+        top: 100%;
+        right: 0;
+        width: 100%;
+        background-color: white;
+        flex-direction: column;
+        padding: 20px;
+        box-sizing: border-box;
+        border-bottom: 1px solid #ddd;
+    }
+
+    #main-nav.active {
+        display: flex;
+    }
+}
+

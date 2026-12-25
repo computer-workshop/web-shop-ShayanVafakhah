@@ -12,18 +12,21 @@
 <body>
 
 <header>
-<img src="images/logo.png" alt="لوگوی ROOKTIME" class="logo">
-<nav>
-<a href="index.html">خانه</a>
-<a href="products.html">محصولات</a>
-<a href="cart.html" class="cart-link">
-    🛒 سبد خرید
-    <span class="cart-count">3</span>
-</a>
-<a href="orders.html">سفارش‌های من</a>
+    <img src="images/logo.png" alt="لوگوی ROOKTIME" class="logo">
 
-</nav>
+    <button type="button" id="menu-toggle"
+            aria-label="باز و بسته کردن منو"
+            aria-expanded="false">☰</button>
 
+    <nav id="main-nav">
+        <a href="index.html">خانه</a>
+        <a href="products.html">محصولات</a>
+        <a href="cart.html" class="cart-link">
+            🛒 سبد خرید
+            <span class="cart-count">3</span>
+        </a>
+        <a href="orders.html">سفارش‌های من</a>
+    </nav>
 </header>
 
 
@@ -207,6 +210,7 @@
     <a href="https://github.com/ShayanVafakhah" target="_blank">صفحه گیت‌هاب</a>
 </div>
 </footer>
+<script src="js/menu.js"></script>
 </body>
 
 </html>
