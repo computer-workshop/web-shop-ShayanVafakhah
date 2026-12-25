@@ -1313,3 +1313,7 @@ footer {
     }
 }
 
+#cart-container[hidden],
+#cart-empty[hidden] {
+    display: none !important;
+}
