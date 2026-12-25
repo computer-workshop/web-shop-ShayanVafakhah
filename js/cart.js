@@ -17,33 +17,35 @@ function formatPrice(price) {
     return Number(price).toLocaleString("fa-IR") + " تومان";
 }
 
-// Add products to cart
+// Add products from product cards
 document.querySelectorAll(".product-card .add-to-cart")
     .forEach(function(button) {
+        button.addEventListener("click", function() {
+            const card = button.closest(".product-card");
+            const cart = getCart();
+            const id = card.dataset.id;
 
-    button.addEventListener("click", function() {
-        const card = button.closest(".product-card");
-        const cart = getCart();
-        const id = card.dataset.id;
-
-        const existing = cart.find(item => item.id === id);
-
-        if (existing) {
-            existing.qty++;
-        } else {
-            cart.push({
-                id: id,
-                name: card.dataset.name,
-                price: Number(card.dataset.price),
-                image: card.querySelector("img").getAttribute("src"),
-                qty: 1
+            const existing = cart.find(function(item) {
+                return item.id === id &&
+                    !item.color && !item.strap && !item.size;
             });
-        }
 
-        saveCart(cart);
-        updateCartCount();
+            if (existing) {
+                existing.qty = Number(existing.qty) + 1;
+            } else {
+                cart.push({
+                    id: id,
+                    name: card.dataset.name,
+                    price: Number(card.dataset.price),
+                    image: card.querySelector("img").getAttribute("src"),
+                    qty: 1
+                });
+            }
+
+            saveCart(cart);
+            updateCartCount();
+        });
     });
-});
 
 // Display cart products
 function renderCart() {
@@ -73,6 +75,20 @@ function renderCart() {
         const subtotal = Number(item.price) * Number(item.qty);
         total += subtotal;
 
+        let options = "";
+
+        if (item.color) {
+            options += `<p>رنگ ساعت: ${item.color}</p>`;
+        }
+
+        if (item.strap) {
+            options += `<p>نوع بند: ${item.strap}</p>`;
+        }
+
+        if (item.size) {
+            options += `<p>اندازه صفحه: ${item.size}</p>`;
+        }
+
         const div = document.createElement("div");
         div.className = "cart-item";
 
@@ -81,6 +97,7 @@ function renderCart() {
                 <img src="${item.image}" alt="${item.name}">
                 <div class="cart-product-info">
                     <h3>${item.name}</h3>
+                    ${options}
                     <p>قیمت واحد: ${formatPrice(item.price)}</p>
                 </div>
             </div>
@@ -99,7 +116,7 @@ function renderCart() {
         `;
 
         div.querySelector(".decrease").addEventListener("click", function() {
-            if (cart[index].qty > 1) {
+            if (Number(cart[index].qty) > 1) {
                 cart[index].qty--;
             } else {
                 cart.splice(index, 1);
@@ -110,7 +127,7 @@ function renderCart() {
         });
 
         div.querySelector(".increase").addEventListener("click", function() {
-            cart[index].qty++;
+            cart[index].qty = Number(cart[index].qty) + 1;
             saveCart(cart);
             renderCart();
         });

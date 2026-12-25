@@ -47,3 +47,55 @@ if (product) {
     document.querySelector(".similar-products").style.display = "none";
     document.getElementById("product-not-found").hidden = false;
 }
+
+const detailButton = document.querySelector(".product-detail .add-to-cart");
+
+if (detailButton && product) {
+    detailButton.addEventListener("click", function() {
+        const cart = getCart();
+        const quantityInput = document.getElementById("quantity");
+
+        const qty = quantityInput ? Number(quantityInput.value) : 1;
+
+        if (!Number.isInteger(qty) || qty < 1) {
+            alert("تعداد معتبر وارد کنید.");
+            return;
+        }
+
+        let color = "";
+        let strap = "";
+        let size = "";
+
+        if (product.id === "watch5") {
+            color = document.getElementById("watch-color").value;
+            strap = document.getElementById("watch-strap").value;
+            size = document.getElementById("watch-size").value;
+        }
+
+        const existing = cart.find(function(item) {
+            return item.id === product.id &&
+                (item.color || "") === color &&
+                (item.strap || "") === strap &&
+                (item.size || "") === size;
+        });
+
+        if (existing) {
+            existing.qty = Number(existing.qty) + qty;
+        } else {
+            cart.push({
+                id: product.id,
+                name: product.name,
+                price: product.price,
+                image: product.image,
+                qty: qty,
+                color: color,
+                strap: strap,
+                size: size
+            });
+        }
+
+        saveCart(cart);
+        updateCartCount();
+        alert("محصول به سبد خرید اضافه شد.");
+    });
+}
