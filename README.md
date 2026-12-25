@@ -33,3 +33,6 @@ ROOKTIME is a classic online storefront for luxury wristwatches and chess sets. 
 ## Project Version
 **Phase 1 — v1.0.0**
 
+## Live Demo
+
+[ROOKTIME](https://<username>.github.io/<repo-name>/)
