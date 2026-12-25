@@ -1317,3 +1317,165 @@ footer {
 #cart-empty[hidden] {
     display: none !important;
 }
+
+.similar-products {
+    margin: 40px auto;
+    padding: 24px;
+    direction: rtl;
+}
+
+.similar-products h2 {
+    margin: 0 0 20px;
+    text-align: center;
+}
+
+.similar-products .similar-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.similar-products .similar-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+    padding: 16px;
+    border: 1px solid #ddd;
+    border-radius: 12px;
+    background: #fff;
+    color: #222;
+    text-align: center;
+    text-decoration: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.similar-products .similar-card:hover,
+.similar-products .similar-card:focus-visible {
+    border-color: var(--accent-color, #b08d57);
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.1);
+}
+
+.similar-products .similar-card img {
+    display: block;
+    width: 100%;
+    height: 200px;
+    object-fit: contain;
+}
+
+.similar-products .similar-card h3,
+.similar-products .similar-card p {
+    margin: 0;
+}
+
+.similar-products .similar-card p {
+    color: #555;
+}
+
+@media (max-width: 700px) {
+    .similar-products {
+        padding: 16px;
+    }
+
+    .similar-products .similar-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* صفحه جزئیات ساعت */
+.product-detail {
+    width: 100%;
+    max-width: 1200px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 40px;
+    align-items: start;
+}
+
+.product-image img {
+    display: block;
+    height: auto;
+    max-height: 420px;
+    object-fit: contain;
+}
+
+.product-info {
+    min-width: 0;
+    line-height: 1.8;
+}
+
+.product-info .detail-price {
+    font-weight: bold;
+}
+
+.product-options {
+    display: grid;
+    gap: 14px;
+    margin: 20px 0;
+}
+
+.product-options label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 6px;
+}
+
+.product-options select,
+.product-options input {
+    width: 100%;
+    max-width: 100%;
+    padding: 10px 12px;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    background: white;
+    color: var(--text-color);
+    font: inherit;
+}
+
+.product-options select:focus,
+.product-options input:focus {
+    outline: 2px solid var(--accent-color);
+    outline-offset: 2px;
+}
+
+.product-specifications {
+    width: 100%;
+    padding: 24px;
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    background: var(--light-background);
+}
+
+.product-specifications h2 {
+    margin-bottom: 16px;
+}
+
+.product-specifications p {
+    margin: 0;
+    padding: 12px 0;
+    line-height: 1.8;
+}
+
+.product-specifications p + p {
+    border-top: 1px solid var(--border-color);
+}
+
+@media (max-width: 768px) {
+    .product-detail {
+        grid-template-columns: 1fr;
+        gap: 24px;
+        margin: 24px auto;
+    }
+
+    .product-image {
+        padding: 16px;
+    }
+
+    .product-image img {
+        max-height: 300px;
+    }
+
+    .product-specifications {
+        padding: 16px;
+    }
+}
