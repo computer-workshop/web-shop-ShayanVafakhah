@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="fa">
+<html lang="fa" dir="rtl">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -12,7 +12,7 @@
     <header>
         <img src="images/logo.png" alt="لوگوی ROOKTIME" class="logo">
 
-         <button type="button" id="menu-toggle"
+        <button type="button" id="menu-toggle"
             aria-label="باز و بسته کردن منو"
             aria-expanded="false">☰</button>
 
@@ -20,86 +20,69 @@
             <a href="index.html">خانه</a>
             <a href="products.html">محصولات</a>
             <a href="cart.html" class="cart-link">
-            🛒 سبد خرید
-            <span class="cart-count" id="cart-count">0</span>
+                🛒 سبد خرید
+                <span class="cart-count" id="cart-count">0</span>
             </a>
             <a href="orders.html">سفارش‌های من</a>
         </nav>
     </header>
 
+    <main>
+        <section class="orders-section">
+            <h1>سفارش‌های من</h1>
 
-<main>
-    <section class="orders-section">
+            <p class="orders-description">
+                در این بخش می‌توانید سفارش‌های ثبت‌شده خود را مشاهده کنید.
+            </p>
 
-        <h1>سفارش‌های من</h1>
+            <div class="orders-table-container" hidden>
+                <table class="orders-table">
+                    <thead>
+                        <tr>
+                            <th>کد سفارش</th>
+                            <th>تاریخ</th>
+                            <th>اقلام سفارش</th>
+                            <th>مبلغ نهایی</th>
+                        </tr>
+                    </thead>
+                    <tbody id="orders-list"></tbody>
+                </table>
+            </div>
 
-        <p class="orders-description">
-            در این بخش می‌توانید سفارش‌های ثبت‌شده خود را مشاهده کنید.
-        </p>
-
-        <div class="orders-table-container">
-            <table class="orders-table">
-
-                <thead>
-                    <tr>
-                        <th>کد سفارش</th>
-                        <th>تاریخ</th>
-                        <th>اقلام سفارش</th>
-                        <th>مبلغ نهایی</th>
-                    </tr>
-                </thead>
-
-                <tbody id="orders-list">
-
-                    <tr>
-                        <td>#1001</td>
-                        <td>۱۴۰۵/۰۹/۲۰</td>
-                        <td>ساعت مردانه کلاسیک (۲ عدد)</td>
-                        <td>۴,۰۰۰,۰۰۰ تومان</td>
-                    </tr>
-
-                    <tr>
-                        <td>#1002</td>
-                        <td>۱۴۰۵/۰۹/۲۲</td>
-                        <td>Seiko 5 Sports (۱ عدد)</td>
-                        <td>۸,۵۰۰,۰۰۰ تومان</td>
-                    </tr>
-
-                </tbody>
-
-            </table>
-        </div>
-
-        <div id="orders-empty">
-            <h2>هنوز سفارشی ثبت نکرده‌اید.</h2>
-            <p>برای مشاهده محصولات فروشگاه به صفحه محصولات بروید.</p>
-            <a href="products.html">مشاهده محصولات</a>
-        </div>
-
-    </section>
-</main>
-
+            <div id="orders-empty" hidden>
+                <h2>هنوز سفارشی ثبت نکرده‌اید.</h2>
+                <p>برای مشاهده محصولات فروشگاه به صفحه محصولات بروید.</p>
+                <a href="products.html">مشاهده محصولات</a>
+            </div>
+        </section>
+    </main>
 
     <footer>
-       <div class="footer-links">
-<h3>دسترسی سریع</h3>
-<a href="index.html">خانه</a>
-<a href="products.html">محصولات</a>
-<a href="cart.html">سبد خرید</a>
-<a href="orders.html">سفارش‌های من</a>
-</div>
+        <div class="footer-links">
+            <h3>دسترسی سریع</h3>
+            <a href="index.html">خانه</a>
+            <a href="products.html">محصولات</a>
+            <a href="cart.html">سبد خرید</a>
+            <a href="orders.html">سفارش‌های من</a>
+        </div>
 
-<div class="footer-nashr"><p>© 2026 ROOKTIME. تمامی حقوق محفوظ است.</p></div>
+        <div class="footer-nashr">
+            <p>© 2026 ROOKTIME. تمامی حقوق محفوظ است.</p>
+        </div>
 
-<div class="footer-developer">
-    <h3>اطلاعات سازنده</h3>
-    <p>نام و نام‌خانوادگی: شایان وفاخواه</p>
-    <p>شماره دانشجویی: 405522265</p>
-    <a href="https://github.com/ShayanVafakhah" target="_blank">صفحه گیت‌هاب</a>
-</div>
+        <div class="footer-developer">
+            <h3>اطلاعات سازنده</h3>
+            <p>نام و نام‌خانوادگی: شایان وفاخواه</p>
+            <p>شماره دانشجویی: 405522265</p>
+            <a href="https://github.com/ShayanVafakhah" target="_blank">
+                صفحه گیت‌هاب
+            </a>
+        </div>
     </footer>
-<script src="js/menu.js"></script>
-<script src="js/storage.js"></script>
-<script src="js/cart.js"></script>
+
+    <script src="js/menu.js"></script>
+    <script src="js/storage.js"></script>
+    <script src="js/cart.js"></script>
+    <script src="js/orders.js"></script>
 </body>
 </html>
