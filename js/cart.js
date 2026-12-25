@@ -147,7 +147,7 @@ function renderCart() {
     updateCartCount();
 }
 
-// Checkout button
+
 const checkoutBtn = document.getElementById("checkout-btn");
 
 if (checkoutBtn) {
@@ -160,3 +160,44 @@ if (checkoutBtn) {
 
 updateCartCount();
 renderCart();
+
+const paymentForm = document.querySelector("form#payment-form");
+
+if (paymentForm) {
+    paymentForm.addEventListener("submit", function(event) {
+        event.preventDefault();
+
+        const cart = getCart();
+
+        if (cart.length === 0) {
+            alert("سبد خرید شما خالی است.");
+            return;
+        }
+
+        let total = 0;
+
+        const items = cart.map(function(item) {
+            total += Number(item.price) * Number(item.qty);
+
+            return {
+                name: item.name,
+                qty: Number(item.qty)
+            };
+        });
+
+        const now = new Date();
+        const order = {
+            id: now.getTime(),
+            date: now.toLocaleDateString("fa-IR"),
+            items: items,
+            total: total
+        };
+
+        const orders = getOrders();
+        orders.push(order);
+        saveOrders(orders);
+        saveCart([]);
+
+        window.location.href = "success.html";
+    });
+}
