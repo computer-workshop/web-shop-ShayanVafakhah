@@ -16,12 +16,12 @@
             aria-label="باز و بسته کردن منو"
             aria-expanded="false">☰</button>
 
-        <nav>
+        <nav id="main-nav">
             <a href="index.html">خانه</a>
             <a href="products.html">محصولات</a>
             <a href="cart.html" class="cart-link">
             🛒 سبد خرید
-            <span class="cart-count">3</span>
+            <span class="cart-count" id="cart-count">0</span>
             </a>
             <a href="orders.html">سفارش‌های من</a>
         </nav>
@@ -99,5 +99,7 @@
 </div>
     </footer>
 <script src="js/menu.js"></script>
+<script src="js/storage.js"></script>
+<script src="js/cart.js"></script>
 </body>
 </html>

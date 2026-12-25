@@ -16,12 +16,12 @@
             aria-label="باز و بسته کردن منو"
             aria-expanded="false">☰</button>
 
-        <nav>
+        <nav id="main-nav">
             <a href="index.html">خانه</a>
             <a href="products.html">محصولات</a>
             <a href="cart.html" class="cart-link">
             🛒 سبد خرید
-            <span class="cart-count">3</span>
+            <span class="cart-count" id="cart-count">0</span>
             </a>
             <a href="orders.html">سفارش‌های من</a>
         </nav>
@@ -63,7 +63,8 @@
 <div class="products-grid">
 
   
-    <div class="product-card" data-category="men">
+    <div class="product-card" data-category="men"
+     data-id="watch1" data-name="ساعت مردانه کلاسیک" data-price="2000000">
         <a href="product.html">
             <img src="images/watch1.jpg" alt="ساعت مردانه کلاسیک">
             <h3>ساعت مردانه کلاسیک</h3>
@@ -78,7 +79,8 @@
     </div>
 
 
-    <div class="product-card" data-category="women">
+    <div class="product-card" data-category="women"
+     data-id="watch2" data-name="ساعت زنانه ظریف" data-price="2550000">
         <a href="product.html">
             <img src="images/watch2.jpg" alt="ساعت زنانه ظریف">
             <h3>ساعت زنانه ظریف</h3>
@@ -93,7 +95,8 @@
     </div>
 
 
-    <div class="product-card" data-category="classic">
+    <div class="product-card" data-category="classic"
+     data-id="watch3" data-name="ساعت کلاسیک لوکس" data-price="3000000">
         <a href="product.html">
             <img src="images/watch3.jpg" alt="ساعت کلاسیک لوکس">
             <h3>ساعت کلاسیک لوکس</h3>
@@ -108,7 +111,8 @@
     </div>
 
 
-    <div class="product-card" data-category="men">
+    <div class="product-card" data-category="men"
+     data-id="watch4" data-name="ساعت اسپرت" data-price="1800000">
         <a href="product.html">
             <img src="images/watch4.jpg" alt="ساعت اسپرت">
             <h3>ساعت اسپرت</h3>
@@ -123,7 +127,8 @@
     </div>
 
 
-    <div class="product-card" data-category="men">
+    <div class="product-card" data-category="men"
+     data-id="watch5" data-name="Seiko 5 Sports" data-price="8500000">
         <a href="product.html">
             <img src="images/w1.jpg" alt="ساعت Seiko 5 Sports">
             <h3>Seiko 5 Sports</h3>
@@ -135,7 +140,8 @@
     </div>
 
   
-    <div class="product-card" data-category="classic">
+    <div class="product-card" data-category="classic"
+     data-id="watch6" data-name="Tissot PRX" data-price="12000000">
         <a href="product.html">
             <img src="images/w2.jpg" alt="ساعت Tissot PRX">
             <h3>Tissot PRX</h3>
@@ -147,7 +153,8 @@
     </div>
 
     
-    <div class="product-card" data-category="classic">
+    <div class="product-card" data-category="classic"
+     data-id="watch7" data-name="Citizen Eco-Drive" data-price="9000000">
         <a href="product.html">
             <img src="images/w3.png" alt="ساعت Citizen Eco-Drive">
             <h3>Citizen Eco-Drive</h3>
@@ -158,7 +165,8 @@
         <button class="add-to-cart" data-product-id="watch7">افزودن به سبد خرید</button>
     </div>
 
-    <div class="product-card" data-category="classic">
+    <div class="product-card" data-category="classic"
+     data-id="watch8" data-name="Fossil Grant" data-price="7500000">
         <a href="product.html">
             <img src="images/w4.jpg" alt="ساعت Fossil Grant">
             <h3>Fossil Grant</h3>
@@ -195,5 +203,7 @@
 </div>
     </footer>
 <script src="js/menu.js"></script>
+<script src="js/storage.js"></script>
+<script src="js/cart.js"></script>
 </body>
 </html>
